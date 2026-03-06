@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
-const userSchema = new mongoose.Schema(
-{
+const userSchema = new mongoose.Schema({
+
   name: {
     type: String,
     required: true
@@ -20,11 +20,9 @@ const userSchema = new mongoose.Schema(
 
   role: {
     type: String,
-    enum: ["user", "admin", "vendor"],
     default: "user"
   }
-},
-{ timestamps: true }
-);
+
+}, { timestamps: true });
 
 module.exports = mongoose.model("User", userSchema);
